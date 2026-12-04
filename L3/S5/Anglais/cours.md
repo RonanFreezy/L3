@@ -43,12 +43,34 @@ Moreover, relying entirely on driverless cars means losing a part of our persona
 
 In conclusion, while deploying driverless cars presents major ethical dilemmas and reduces our sense of personal freedom, their ability to save thousands of lives and cut carbon emissions makes them a challenge worth pursuing. To make this transition successful and acceptable for everyone, governments and tech companies must work together to establish clear ethical and legal frameworks, protect user privacy, and offer balanced solutions that preserve mobility choices alongside safer, greener cities.
 
+# Pod n1:
 
+1. Don't you think that's torture for the cells?
+2. Don't you think this will encourage brain trafficking?
+3. If these cell clusters become much more complex in the future, how do we decide when they deserve moral or legal rights?
+4. Don't you think this technology risks widening the gap between major labsi and the rest of the world?
+5. Since living cells can die, mutate, or react unpredictably, can we really trust biological chips for critical systems like medicine or defense?
 
-# pod n1:
+# Pod2:
 
+1. Don't you think making brain implants accessible to healthy people will create a society divided between "enhanced" and "unenhanced" humans?
+1. If personalized algorithms are used to stimulate and mimic memory, couldn't someone hack or manipulate what we remember?
+1. Don't you think a $100 million private project will only benefit the ultra-rich rather than the patients who actually need it?
+1. Even if the device becomes "easy to implant," aren't the long-term psychological and medical risks of modifying a healthy brain far too high?
+1. Where do we draw the line between treating cognitive disorders and trying to "upgrade" human nature?
 
+# Po3:
 
-Q1:Don't you think that's torture for the cells?
+1. Don't you think the rise of global "super languages" is speeding up the extinction of smaller and indigenous languages?
+2. Since monolinguals are actually a minority worldwide, don't you think monolingual countries should rethink how they teach foreign languages from a young age?
+3. If losing a language means losing a unique cultural and historical perspective, what do we lose when a language disappears every two weeks?
+4. Don't you think technology like real-time AI translation might make people lazy about learning new languages—and miss out on the brain benefits?
+5. Can governments realistically save endangered languages if younger generations prefer speaking dominant global languages for work and travel?
 
-Q2:
+# Po4:
+
+1. Don't you think giving machines the power to decide who lives or dies crosses a moral line that humanity should never cross?
+2. If an autonomous killer robot commits a war crime, who should actually be held responsible—the programmer, the military commander, or the manufacturer?
+3. Roboethicist Ron Arkin argues that emotionless robots would make fewer mistakes than humans, but don't you think emotions like empathy are actually what stop soldiers from killing innocent people?
+4. Since over 82 countries met in Geneva to discuss this issue, why is it so hard to agree on a global ban when everyone knows an AI arms race is dangerous?
+5. Don't you think robot swarms originally designed for rescue or construction will inevitably end up being weaponized anyway?
