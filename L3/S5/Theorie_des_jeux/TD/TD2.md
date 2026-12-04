@@ -56,15 +56,11 @@ $$
 
 on trace les 2 droite d'equation , et on cherche leur intersection
 
-
-
 $g^*=\max g=5 \implies x_1=0;x_2=1\implies$ strategie pur
 
 # Ex 2 :
 
 pas de dominace simple , cherchon les dominace convexe
-
-
 
 colone 2 avec col 1 et col 3
 
@@ -76,3 +72,57 @@ $$
 $$
 
 on fait pareil pour la ligne 1 qui a une dominance simple
+
+
+
+# EX3:
+
+## Q1
+
+$$
+v(A)=g^*=p^* \\
+I= \\
+2x_1 \geq g \\
+2x_2 \geq g \implies 2(1-x_1)\geq g \\
+g^*=1 \\
+\text{on a donc :}\\
+X^*=(\frac 1 2,\frac 1 2)\\
+\text{on fait pareil pour p :}\\
+Y^*=(\frac 1 2,\frac 1 2)\\
+$$
+
+## Q2
+
+$$
+v(A)=
+\begin{bmatrix}
+\frac 1 2 & \frac 1 2
+\end{bmatrix} 
+\times
+\begin{bmatrix}
+2 & 0 \\
+0 & 2
+\end{bmatrix}
+\times
+\begin{bmatrix}
+1 \\
+0
+\end{bmatrix}
+= 
+\begin{bmatrix}
+1 && 1
+\end{bmatrix}
+\times
+\begin{bmatrix}
+1 \\
+0
+\end{bmatrix}
+=1 \\
+=v(A)(E(1,Y^*) \leq v(A))
+$$
+
+
+
+# Ex6
+
+8000-> prix de la voiture 
