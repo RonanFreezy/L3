@@ -1,0 +1,18 @@
+int fact(int n,int compt){
+    if(n==0){return compt;}
+    else{
+        return fact(n-1,compt*n);
+    }
+}
+
+int combi(int n,int k){
+    int sup,bot;
+    sup=fact(n,1);
+    bot=fact(n-k,1) * fact(k,1);
+    return sup/bot;
+}
+
+print(combi(6,2));
+
+
+

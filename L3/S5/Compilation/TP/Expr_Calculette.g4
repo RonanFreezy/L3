@@ -30,12 +30,15 @@ grammar Expr_Calculette;
 }
 
 programme 
-  : (declaration';')* instruction* EOF {System.out.printf(code_mvap);System.out.println("HALT");}
+  :{code_mvap+="JUMP MAIN\n";}fonction* {code_mvap+="LABEL MAIN\n";}(declaration';')* instruction* EOF {System.out.printf(code_mvap);System.out.println("HALT");}
   ;
 
 instruction
   : (affectation | expr) ';'
   | condition | boucle | block
+  | 'print(' expr ')' ';' {code_mvap+= "WRITE\nPOP\n";}
+  | 'return' expr ';' { code_mvap += "STOREL -5\n"; }
+  | 'return' ';'
   ;
 
 block
@@ -44,7 +47,7 @@ block
 
 expr
   : expr_int | expr_bool
-  | ID '(' (INT|BOOL|ID) ',' (INT|BOOL|ID) ')'
+  | appel_fonction
   ;
 
 expr_int 
@@ -55,6 +58,7 @@ expr_int
   | expr_int '-' expr_int {code_mvap+= "SUB\n";}
   | '(' expr_int ')'
   | INT {code_mvap+= "PUSHI %s\n".formatted($INT.text);}
+  | appel_fonction
   | ID   
     {
       for (HashMap<String, InfoSymbole> portee : pilePortee){
@@ -65,7 +69,6 @@ expr_int
         }
       }
     }
-  | 'print(' expr_int ')' {code_mvap+= "WRITE\nPOP\n";}
   ;
 
 expr_bool 
@@ -98,7 +101,7 @@ declaration
   ;
 
 affectation
-  : ID '=' expr_int 
+  : ID '=' expr 
   {
     for (HashMap<String, InfoSymbole> portee : pilePortee){
       if (portee.containsKey($ID.text)){
@@ -122,11 +125,31 @@ boucle
   ;
 
 block_function
-  : '{' (declaration';')* instruction* ('return' |'return'ID)? '}'
+  : '{' (declaration';')* instruction* '}'
+  ;
+
+appel_fonction
+  : {code_mvap+="PUSHI 0\n";} ID '(' expr ',' expr ')' {code_mvap+="CALL %s\nPOP\nPOP\n".formatted($ID.text);}
   ;
 
 fonction 
-  : {code_mvap+="LABEL %s\n".formatted($name.text)} 'int' name=ID '(' 'int' i1=ID ',' 'int' i2=ID ')' block_function
+  : 'int' name=ID '(' 'int' i1=ID ',' 'int' i2=ID ')' 
+  {
+    code_mvap+="LABEL %s\n".formatted($name.text);
+    int adresseAvant=adresse;
+    adresse=0;
+    pilePortee.push(new HashMap<>());
+    pilePortee.peek().put($i1.text,new InfoSymbole("INT",$i1.text,adresse,true));code_mvap+="PUSHI 0\n";
+    code_mvap+="PUSHL -4\nSTOREL %s\n".formatted(adresse++);
+    pilePortee.peek().put($i2.text,new InfoSymbole("INT",$i2.text,adresse,true));code_mvap+="PUSHI 0\n";
+    code_mvap+="PUSHL -3\nSTOREL %s\n".formatted(adresse++);
+  } 
+  block_function
+  {
+    code_mvap+="RETURN\n";
+    pilePortee.pop();
+    adresse=adresseAvant;
+  }
   ;
   
 INT : ('0'..'9')+;
